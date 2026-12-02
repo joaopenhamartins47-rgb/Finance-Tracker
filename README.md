@@ -25,7 +25,7 @@ Built as a portfolio project with a focus on solid backend engineering practices
 
 ## Tech Stack
 
-FastAPI · SQLAlchemy · Pydantic · PostgreSQL · Uvicorn · uv · Alembic · pandas · regex · Streamlit
+FastAPI · SQLAlchemy · Pydantic · PostgreSQL · Uvicorn · uv · Alembic · pandas · HTML · CSS · JavaScript · Chart.js · Lucide
 
 <details>
 <summary>Full dependency list</summary>
@@ -37,13 +37,11 @@ bcrypt              4.0.1
 passlib             1.7.4
 email-validator     2.3.0
 fastapi             0.138.1
-jinja2              3.1.6
 pandas              3.0.5
 pydantic            2.13.4
 python-jose         3.5.0
 sqlalchemy          2.0.51
 starlette           1.3.1
-streamlit           1.61.1
 uv                  0.11.25
 uvicorn             0.49.0
 ```
@@ -78,23 +76,28 @@ Processed based on the data provided in the Nubank CSV upload. When a file is up
 ![Arquitetura do projeto](images/arquitetura_import.png)
 ## How to Use
 
-Run the backend and frontend in two separate terminals:
+With the PostgreSQL database configured in `.env`, run the FastAPI application:
 
 ```bash
-
-# Backend
-uvicorn main:app --reload
+uv sync
+uv run uvicorn main:app --reload
 ```
 
-```bash
-
-# Frontend
-streamlit run UI/app.py
-```
+The web interface is available at [`/app`](http://127.0.0.1:8000/app), the [demo](http://127.0.0.1:8000/app#demonstracao) uses sample data, and the [API reference](http://127.0.0.1:8000/docs) describes the FastAPI endpoints.
 
 1. Create an account and log in with your username and password.
-2. Go to the **Transactions** tab and upload your CSV — the dashboards are generated automatically.
-3. On the main tab, review the charts and categorizations to self-evaluate your spending and define savings and financial management strategies.
+2. Add a bank account or credit card in **Contas e categorias**.
+3. Add a transaction manually or use **Importar extrato** to preview and import a Nubank CSV.
+4. Review balances, movements and categories in **Visão geral**.
+
+### Browser tests
+
+```bash
+uv run playwright install chromium
+uv run python -B -m unittest discover -s tests -v
+```
+
+The tests exercise the browser against FastAPI with a temporary PostgreSQL database when the PostgreSQL tools are available, or a temporary SQLite database with foreign keys enabled. The suite prints the directory for its screenshots and axe-core reports.
 
 ## Next Steps
 
